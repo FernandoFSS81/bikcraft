@@ -1,48 +1,97 @@
-body{
+/* Bikcraft — folha de estilos principal
+   HTML + CSS puros, sem frameworks nem JavaScript. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
   font-family: Arial, Helvetica, sans-serif;
-  margin: 0px;
+  margin: 60px 0 0;
   background: #f7f7f7;
   display: grid;
   gap: 60px;
   justify-items: center;
-  margin-top: 60px;
-
 }
-img{
+
+img {
   max-width: 100%;
   display: block;
 }
-a{
+
+a {
   text-decoration: none;
 }
-p, h1, h2, h3{
-  margin: 0px;
+
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
 }
 
-p{
+p {
   font-size: 20px;
   line-height: 1.3;
 }
-.menu{
+
+/* Âncoras não ficam escondidas atrás do topo ao rolar a página */
+[id] {
+  scroll-margin-top: 20px;
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible {
+  outline: 3px solid #ee2211;
+  outline-offset: 3px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.topo {
+  display: grid;
+  gap: 60px;
+  justify-items: center;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
   justify-content: center;
 }
+
 .menu a {
-background: #ffffff;
-padding: 15px 30px;
-border-radius: 4px;
-color: #000000;
-text-transform: uppercase;
+  background: #ffffff;
+  padding: 15px 30px;
+  border-radius: 4px;
+  color: #000000;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
 }
-.conteudo{
+
+.menu a:hover {
+  background: #e8e8e8;
+}
+
+/* ---------- Conteúdo ---------- */
+
+.conteudo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   max-width: 1000px;
-
 }
-.introducao{
+
+.introducao {
   background: #fff;
   padding: 40px;
   text-align: right;
@@ -50,10 +99,9 @@ text-transform: uppercase;
   display: grid;
   align-content: center;
   justify-items: end;
-
 }
 
-.detalhe{
+.detalhe {
   width: 60px;
   height: 4px;
   background: #ee2211;
@@ -62,38 +110,142 @@ text-transform: uppercase;
   right: -30px;
 }
 
-.botao{
-  background: #ee2211;
+.botao {
+  background: #cf1d0c;
   color: #ffffff;
   padding: 15px 30px;
   border-radius: 4px;
   text-transform: uppercase;
+  font-weight: 700;
+  transition: background 0.2s ease;
 }
-.subtitulo{
-  font-size: 64px;
+
+.botao:hover {
+  background: #a81608;
+}
+
+.foto-bike {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.subtitulo {
+  font-size: clamp(2rem, 8vw, 4rem);
   text-transform: uppercase;
-  color: rgba 0,0,0,0.2;
+  color: rgba(0, 0, 0, 0.45);
   padding: 40px;
   align-self: center;
 }
-.vantagens{
- background: #fff;
- padding: 40px;
+
+.vantagens {
+  background: #fff;
+  padding: 40px;
 }
-.vantagens-item{
+
+.vantagens-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vantagens-item {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 10px 20px;
   padding: 20px;
 }
-.vantagens-item p{
-  grid-column: 2;
 
+.vantagens-item p {
+  grid-column: 2;
 }
-.rodape{
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
   background: #fff;
   width: 100%;
   text-align: center;
   padding: 40px;
-  box-sizing: border-box;
+}
+
+/* ---------- Responsivo ---------- */
+
+/* Tablet e telas menores: uma coluna só */
+@media (max-width: 900px) {
+  body {
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+  .topo {
+    gap: 30px;
+  }
+
+  .conteudo {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    padding: 0 16px;
+  }
+
+  .introducao {
+    text-align: left;
+    justify-items: start;
+    padding: 30px;
+  }
+
+  /* O detalhe vermelho ultrapassaria a borda da tela no celular */
+  .detalhe {
+    display: none;
+  }
+
+  .foto-bike {
+    height: auto;
+  }
+
+  .subtitulo {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .vantagens {
+    padding: 20px;
+  }
+}
+
+/* Celular: menu empilhado e textos menores */
+@media (max-width: 600px) {
+  p {
+    font-size: 18px;
+  }
+
+  .menu ul {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 20px;
+  }
+
+  .menu a {
+    display: block;
+    text-align: center;
+  }
+
+  .introducao {
+    padding: 20px;
+  }
+
+  .vantagens-item {
+    padding: 20px 10px;
+  }
+
+  .rodape {
+    padding: 30px 16px;
+  }
+}
+
+/* Respeita quem prefere sem animações de rolagem */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

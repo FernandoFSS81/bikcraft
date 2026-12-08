@@ -1,56 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bikcraft</title>
+  <meta name="description" content="Bikcraft — Bicicletas elétricas feitas à mão. Conheça a Nimbus Stark e as vantagens Bikcraft: motor elétrico, 40 km/h e rastreador anti-furto.">
+  <title>Bikcraft — Bicicletas Elétricas Feitas à Mão</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <img src="./img/bikcraft.svg" alt="Bikcraft">
+  <header class="topo">
+    <img class="logo" src="./img/bikcraft.svg" alt="Logotipo Bikcraft">
 
-  <div class="menu">
-    <a href="">Sobre</a>
-    <a href="">Produtos</a>
-    <a href="">Lojas</a>
-    <a href="">Contatos</a>
-  </div>
+    <nav class="menu" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#vantagens">Produtos</a></li>
+        <li><a href="#contato">Contatos</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <div class="conteudo">
-    <div class="introducao">
-      <span class="detalhe"></span>
-      <h1>Bicicletas Feitas a Mão</h1>
-      <p>A Nimbus Stark é a melhor Bikcraft já criada pela nossa equipe.Ela vem equipada com os melhores acessórios da marca.</p>
-      <a class="botao" href="/">Ver Mais</a>
-    </div>
-    
-    <img src="./img/bicicleta.jpg" alt="Bicicleta Bikcraft Preta">
-    
-<h2 class="subtitulo">Vantagens Bikcraft</h2>
-<div class="vantagens">
-  <div class="vantagens-item">
-    <img src="./img/eletrica.svg" alt="">
-    <h3>Motor Elétrico</h3>
-    <p>Permite você viajar distâncias imaginaveis com sua bike.</p>
+  <main class="conteudo">
+    <section class="introducao" id="sobre" aria-labelledby="titulo-introducao">
+      <span class="detalhe" aria-hidden="true"></span>
+      <h1 id="titulo-introducao">Bicicletas Feitas à Mão</h1>
+      <p>A Nimbus Stark é a melhor Bikcraft já criada pela nossa equipe. Ela vem equipada com os melhores acessórios da marca.</p>
+      <a class="botao" href="#vantagens">Ver Mais</a>
+    </section>
 
-  </div>
-  <div class="vantagens-item">
-    <img src="./img/velocidade.svg" alt="">
-    <h3>40 Km</h3>
-    <p>A mais rápida bicicleta elétrica disponível hoje no mercado.</p>
+    <img class="foto-bike" src="./img/bicicleta.jpg" alt="Bicicleta elétrica preta Bikcraft Nimbus Stark">
 
-  </div>
-<div class="vantagens-item">
-    <img src="./img/rastreador.svg" alt="">
-    <h3>Rastreador</h3>
-    <p>Rastreador e sistema anti-furto para garantir o seu sossego.</p>
+    <h2 class="subtitulo" id="vantagens">Vantagens Bikcraft</h2>
 
-  </div>
-</div>
-  </div>
-<div class="rodape">
-  <p>Bikcraft.Alguns Direitos Reservados</p>
+    <section class="vantagens" aria-labelledby="vantagens">
+      <ul class="vantagens-lista">
+        <li class="vantagens-item">
+          <img src="./img/eletrica.svg" alt="Ícone de motor elétrico">
+          <h3>Motor Elétrico</h3>
+          <p>Permite que você viaje distâncias inimagináveis com a sua bike.</p>
+        </li>
+        <li class="vantagens-item">
+          <img src="./img/velocidade.svg" alt="Ícone de velocímetro">
+          <h3>40 km/h</h3>
+          <p>A mais rápida bicicleta elétrica disponível hoje no mercado.</p>
+        </li>
+        <li class="vantagens-item">
+          <img src="./img/rastreador.svg" alt="Ícone de rastreador">
+          <h3>Rastreador</h3>
+          <p>Rastreador e sistema anti-furto para garantir o seu sossego.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-</div>
+  <footer class="rodape" id="contato">
+    <p>Bikcraft. Alguns Direitos Reservados.</p>
+  </footer>
 </body>
 </html>
